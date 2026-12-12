@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | Alexander Olmedo</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="about.html">Quién Soy</a></li>
+                <li><a href="projects.html">Proyectos</a></li>
+                <li><a href="contact.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="contacto" class="contact-page">
+            <h2>Contacto</h2>
+            <p class="projects-intro">
+                ¿Necesitas apoyo con análisis de datos, tableros interactivos, automatización de procesos o soluciones web a medida? Escríbeme y conversemos sobre tu proyecto.
+            </p>
+
+            <!-- Insignia centrada -->
+            <div class="badge-showcase">
+                <img
+                    src="img/Insignia%20Profesional%20de%20an%C3%A1lisis%20de%20datos%20avanzado.png"
+                    alt="Insignia Profesional de Análisis de Datos Avanzado - Google"
+                >
+                <p class="badge-caption">Google Advanced Data Analytics Professional Certificate</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Información de contacto -->
+                <div class="contact-card">
+                    <h3>Información Directa</h3>
+
+                    <div class="contact-item">
+                        <div>
+                            <span class="contact-label">Nombre</span>
+                            <span class="contact-value">Alexander Olmedo</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div>
+                            <span class="contact-label">Teléfono / WhatsApp</span>
+                            <span class="contact-value">
+                                <a href="https://wa.me/573105247136" target="_blank" rel="noopener noreferrer">
+                                    +57 310 524 7136
+                                </a>
+                            </span>
+                        </div>
+                        <button type="button" class="btn-copy" onclick="copiarTexto('3105247136', this)">
+                            Copiar número
+                        </button>
+                    </div>
+
+                    <div class="contact-item">
+                        <div>
+                            <span class="contact-label">Correo Electrónico</span>
+                            <span class="contact-value">
+                                <a href="mailto:alexanderolmedo100@gmail.com">
+                                    alexanderolmedo100@gmail.com
+                                </a>
+                            </span>
+                        </div>
+                        <button type="button" class="btn-copy" onclick="copiarTexto('alexanderolmedo100@gmail.com', this)">
+                            Copiar correo
+                        </button>
+                    </div>
+
+                    <div class="contact-item">
+                        <div>
+                            <span class="contact-label">Sitio Web</span>
+                            <span class="contact-value">
+                                <a href="https://sistemas-majovit.vercel.app/" target="_blank" rel="noopener noreferrer">
+                                    https://sistemas-majovit.vercel.app/
+                                </a>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div>
+                            <span class="contact-label">Perfiles Profesionales</span>
+                            <span class="contact-value">
+                                <a href="https://github.com/sistemas-alex" target="_blank" rel="noopener noreferrer">GitHub</a>
+                                ·
+                                <a href="https://www.linkedin.com/in/alexanderolmedo/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mensaje rápido -->
+                <div class="contact-form-card">
+                    <h3>Enviar un Mensaje</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="nombre">Tu nombre</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Ej. Carolina Gómez" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="correo">Tu correo electrónico</label>
+                            <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mensaje">¿En qué te puedo ayudar?</label>
+                            <textarea id="mensaje" name="mensaje" placeholder="Cuéntame brevemente sobre tu necesidad en datos, reportes, automatización o desarrollo web..." required></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary-link" style="border: none; cursor: pointer;">
+                                Enviar por WhatsApp
+                            </button>
+                            <button type="button" id="btnCorreo" class="btn-secondary-link" style="cursor: pointer;">
+                                Abrir en Correo
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Alexander Olmedo</p>
+    </footer>
+
+    <script>
+        function copiarTexto(texto, boton) {
+            navigator.clipboard.writeText(texto).then(() => {
+                const textoOriginal = boton.textContent;
+                boton.textContent = "¡Copiado!";
+                setTimeout(() => {
+                    boton.textContent = textoOriginal;
+                }, 1800);
+            });
+        }
+
+        function construirMensaje() {
+            const nombre = document.getElementById("nombre").value.trim();
+            const correo = document.getElementById("correo").value.trim();
+            const mensaje = document.getElementById("mensaje").value.trim();
+            return `Hola Alexander, soy ${nombre} (${correo}). ${mensaje}`;
+        }
+
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (!this.reportValidity()) return;
+            const textoCodificado = encodeURIComponent(construirMensaje());
+            window.open(`https://wa.me/573105247136?text=${textoCodificado}`, "_blank", "noopener,noreferrer");
+        });
+
+        document.getElementById("btnCorreo").addEventListener("click", function () {
+            const form = document.getElementById("contactForm");
+            if (!form.reportValidity()) return;
+            const subject = encodeURIComponent("Contacto desde Portafolio - Alexander Olmedo");
+            const body = encodeURIComponent(construirMensaje());
+            window.location.href = `mailto:alexanderolmedo100@gmail.com?subject=${subject}&body=${body}`;
+        });
+    </script>
+</body>
+</html>

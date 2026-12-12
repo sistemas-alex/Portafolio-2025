@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quién Soy | Alexander Olmedo</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="about.html">Quién Soy</a></li>
+                <li><a href="projects.html">Proyectos</a></li>
+                <li><a href="contact.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="quien-soy" class="about-section">
+            <h2>Quién soy</h2>
+            <p class="intro-bio">
+                Soy <strong>Alexander Olmedo</strong>, enfocado en sistemas de información, análisis de datos y desarrollo de soluciones digitales prácticas. Me gusta convertir datos complejos o dispersos en reportes claros, tableros interactivos y herramientas útiles para el día a día. Actualmente curso <strong>Gestión Contable y de Información Financiera</strong>, un área de alta responsabilidad donde mi base en análisis de datos y orden técnico aporta precisión, trazabilidad y una lectura más clara de los números para apoyar la toma de decisiones.
+            </p>
+
+            <h3 class="section-heading">🎓 Educación y Certificaciones Profesionales</h3>
+            <div id="educacion-formal" class="edu-stack"></div>
+
+            <h3 class="section-heading">🏅 Otros Estudios y Certificaciones</h3>
+            <div id="otros-estudios" class="edu-stack"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Alexander Olmedo</p>
+    </footer>
+
+    <script>
+        const certificacionesProfesionales = [
+            {
+                institution: "SENA – Servicio Nacional de Aprendizaje",
+                degree: "Tecnólogo en Gestión Contable y de Información Financiera",
+                year: "En curso",
+                certificate: "certificados/01-Estudios_profesionales/04- Constacia_de_estudio.pdf"
+            },
+            {
+                institution: "TEINCO – Corporación Tecnológica Industrial Colombiana",
+                degree: "Técnico Profesional en Programación Web y Multimedia",
+                year: "2022",
+                certificate: "certificados/01-Estudios_profesionales/02-Acta_Diploma_Teinco.pdf"
+            },
+            {
+                institution: "SENA – Servicio Nacional de Aprendizaje",
+                degree: "Técnico Profesional Integral en Asistencia en Organización de Archivos",
+                year: "2021",
+                certificate: "certificados/01-Estudios_profesionales/03-Acta_Diploma_SENA.pdf"
+            },
+            {
+                institution: "Instituto Tecnisistemas",
+                degree: "Técnico Laboral por Competencias en Manejo de Sistemas de la Información",
+                year: "2019",
+                certificate: "certificados/01-Estudios_profesionales/01-Acta_Diploma_Tecnisistemas.pdf"
+            }
+        ];
+
+        const otrasCertificaciones = [
+            {
+                title: "Análisis de Datos – Nivel Intermedio",
+                institution: "Corporación Metropolitana de Educación CIME",
+                year: "2023",
+                category: "Análisis de Datos",
+                certificate: "certificados/04-Cursos-Datos/001-Analisis_de_Datos_Intermedio.pdf"
+            },
+            {
+                title: "Ciencia de Datos – Nivel Intermedio",
+                institution: "BD Guidance Inc",
+                year: "2023",
+                category: "Análisis de Datos",
+                certificate: "certificados/04-Cursos-Datos/002-Ciencia_de_Datos .pdf"
+            },
+            {
+                title: "Programa Especializado en Ciencia de Datos",
+                institution: "Coursera – Universidad de los Andes",
+                year: "2024",
+                category: "Análisis de Datos",
+                certificate: "certificados/04-Cursos-Datos/003-Ciencia_de_datos.pdf"
+            },
+            {
+                title: "Certificado Profesional Google Data Analytics",
+                institution: "Coursera – Google",
+                year: "2024",
+                category: "Análisis de Datos",
+                certificate: "certificados/04-Cursos-Datos/004-Google_Data_Analytics.pdf"
+            },
+            {
+                title: "Certificado Profesional Google Advanced Data Analytics",
+                institution: "Coursera – Google",
+                year: "2024",
+                category: "Análisis de Datos",
+                certificate: "certificados/04-Cursos-Datos/005-Google_Advanced_Data_Analytics.pdf"
+            },
+            {
+                title: "Curso en Desarrollo Front-End con HTML, CSS y JavaScript",
+                institution: "Universidad de los Andes",
+                year: "2025",
+                category: "Desarrollo Web",
+                certificate: "certificados/03-Cursos-sistemas/11-Desarrollo_web.pdf"
+            },
+            {
+                title: "Curso Bases de Datos Sistemas de Gestión",
+                institution: "SENA",
+                year: "2019",
+                category: "Sistemas y Gestión",
+                certificate: "certificados/03-Cursos-sistemas/03-Bases_de_Datos_Sistemas_de_Gestion.pdf"
+            },
+            {
+                title: "Curso Gestión de la Calidad",
+                institution: "SENA",
+                year: "2019",
+                category: "Sistemas y Gestión",
+                certificate: "certificados/03-Cursos-sistemas/02-Documentacion_Sistema_de_Gestion_Calidad_9001.pdf"
+            }
+        ];
+
+        function renderEducacionFormal() {
+            const container = document.getElementById("educacion-formal");
+            if (!container) return;
+
+            container.innerHTML = certificacionesProfesionales.map(item => `
+                <article class="edu-card">
+                    <div class="edu-card-left">
+                        <div class="edu-icon-box">🎓</div>
+                        <div>
+                            <h4 class="edu-title">${item.institution}</h4>
+                            <p class="edu-subtitle">${item.degree}</p>
+                        </div>
+                    </div>
+                    <div class="edu-card-right">
+                        <span class="year-badge">${item.year}</span>
+                        <a class="pdf-link-btn" href="${encodeURI(item.certificate)}" target="_blank" rel="noopener noreferrer">
+                            Ver PDF
+                        </a>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function renderOtrosEstudios() {
+            const container = document.getElementById("otros-estudios");
+            if (!container) return;
+
+            const categorias = [...new Set(otrasCertificaciones.map(item => item.category))];
+
+            container.innerHTML = categorias.map(categoria => {
+                const items = otrasCertificaciones.filter(item => item.category === categoria);
+                let iconoCat = "🏅";
+                if (categoria.toLowerCase().includes("datos")) iconoCat = "📊";
+                else if (categoria.toLowerCase().includes("web")) iconoCat = "💻";
+                else if (categoria.toLowerCase().includes("sistemas")) iconoCat = "🗂️";
+
+                return `
+                    <div>
+                        <h4 class="category-heading">${iconoCat} ${categoria}</h4>
+                        <div class="cert-grid">
+                            ${items.map(item => `
+                                <article class="edu-card">
+                                    <div class="edu-card-left">
+                                        <div class="edu-icon-box">🏅</div>
+                                        <div>
+                                            <h5 class="edu-title">${item.title}</h5>
+                                            <p class="edu-subtitle">${item.institution}</p>
+                                        </div>
+                                    </div>
+                                    <div class="edu-card-right">
+                                        <span class="year-badge">${item.year}</span>
+                                        <a class="pdf-link-btn" href="${encodeURI(item.certificate)}" target="_blank" rel="noopener noreferrer">
+                                            Ver PDF
+                                        </a>
+                                    </div>
+                                </article>
+                            `).join("")}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderEducacionFormal();
+            renderOtrosEstudios();
+        });
+    </script>
+</body>
+</html>

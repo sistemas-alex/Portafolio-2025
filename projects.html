@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos | Alexander Olmedo</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="about.html">Quién Soy</a></li>
+                <li><a href="projects.html">Proyectos</a></li>
+                <li><a href="contact.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="projects" class="projects-page">
+            <h2>Proyectos</h2>
+            <p class="projects-intro">
+                Selección de tableros interactivos, análisis de datos y aplicaciones web desarrolladas para optimizar procesos operativos, financieros y de gestión de información.
+            </p>
+
+            <!-- Tablero Interactivo Destacado -->
+            <article class="featured-project">
+                <div class="featured-header">
+                    <h3>📊 Tablero Interactivo: Informe Financiero en Power BI</h3>
+                    <div class="proj-actions">
+                        <span class="year-badge">Power BI</span>
+                        <a class="btn-secondary-link" href="https://github.com/sistemas-alex/Portafolio_PowerBI/tree/main/Informe%20Financiero" target="_blank" rel="noopener noreferrer">
+                            Ver en GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <div class="iframe-wrapper">
+                    <iframe
+                        title="Proyecto Informe Financiero - Alexander Olmedo"
+                        src="https://app.powerbi.com/view?r=eyJrIjoiZDdmZjNlYmUtODQyZC00M2NiLTgyYjgtNTBjOTc5YWU2YTM5IiwidCI6ImYwNWNiMDJkLTM0OTctNGY2Mi1hNmJjLTI4M2EwMmQyZjZjZCIsImMiOjR9"
+                        allowfullscreen="true">
+                    </iframe>
+                </div>
+
+                <p class="featured-desc">
+                    Reporte financiero dinámico en Power BI enfocado en el análisis de ventas e indicadores clave: ingresos totales, evolución por producto, márgenes de rentabilidad y desempeño comercial, diseñado para facilitar el seguimiento ejecutivo y la toma de decisiones estratégicas.
+                </p>
+            </article>
+
+            <!-- Categoría 1: Análisis de Datos -->
+            <h3 class="section-heading">📈 Proyectos de Análisis de Datos</h3>
+            <div id="proyectos-datos" class="projects-grid"></div>
+
+            <!-- Categoría 2: Desarrollo Web y Automatización -->
+            <h3 class="section-heading">💻 Proyectos de Desarrollo Web y Automatización</h3>
+            <div id="proyectos-web" class="projects-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Alexander Olmedo</p>
+    </footer>
+
+    <script>
+        const proyectosDatos = [
+            {
+                title: "Informe Financiero",
+                tool: "Power BI",
+                description: "Análisis dinámico de ingresos, rentabilidad, comportamiento de productos y desempeño comercial para seguimiento financiero.",
+                repoUrl: "https://github.com/sistemas-alex/Portafolio_PowerBI/tree/main/Informe%20Financiero"
+            },
+            {
+                title: "Informe de Recursos Humanos",
+                tool: "Power BI",
+                description: "Tablero de indicadores de talento humano enfocado en distribución de personal, rotación, ausentismo y métricas clave de gestión.",
+                repoUrl: "https://github.com/sistemas-alex/Portafolio_PowerBI/tree/main/Informe%20RRHH"
+            },
+            {
+                title: "Informe de Servicio al Cliente",
+                tool: "Power BI",
+                description: "Monitoreo de tiempos de atención, volumen de solicitudes, niveles de satisfacción y seguimiento de calidad operativa.",
+                repoUrl: "https://github.com/sistemas-alex/Portafolio_PowerBI/tree/main/Informe%20S_Cliente"
+            },
+            {
+                title: "Informe de Ventas",
+                tool: "Power BI",
+                description: "Visualización interactiva de evolución comercial, cumplimiento de metas, ticket promedio y análisis por categorías y canales.",
+                repoUrl: "https://github.com/sistemas-alex/Portafolio_PowerBI/tree/main/Informe%20de%20Ventas"
+            },
+            {
+                title: "Visualizaciones en Tableau",
+                tool: "Tableau",
+                description: "Colección de tableros y análisis exploratorios desarrollados en Tableau para comunicar hallazgos de forma visual e intuitiva.",
+                repoUrl: "https://github.com/sistemas-alex/Portafolio_PowerBI/tree/main/Tableau"
+            },
+            {
+                title: "Análisis de Datos con Python",
+                tool: "Python",
+                description: "Scripts y notebooks orientados a limpieza, transformación, exploración estadística y procesamiento de conjuntos de datos.",
+                repoUrl: "https://github.com/sistemas-alex/Portafolio_PowerBI/tree/main/python"
+            }
+        ];
+
+        const proyectosWeb = [
+            {
+                title: "Control de Trámites",
+                tag: "Web App · Gestión",
+                description: "Aplicación web para organizar, clasificar y hacer seguimiento visual al estado de trámites y flujos operativos.",
+                demoUrl: "https://sistemas-alex.github.io/control-tramites/",
+                repoUrl: "https://github.com/sistemas-alex/control-tramites"
+            },
+            {
+                title: "Simulador Financiero",
+                tag: "Web App · Finanzas",
+                description: "Herramienta interactiva para proyectar escenarios financieros, calcular cuotas, tasas y evaluar indicadores de decisión.",
+                demoUrl: "https://sistemas-alex.github.io/simulador-financiero/",
+                repoUrl: "https://github.com/sistemas-alex/simulador-financiero"
+            },
+            {
+                title: "Sistema de Conciliación Bancaria Automática",
+                tag: "Automatización · Contabilidad",
+                description: "Solución web diseñada para cruzar extractos y registros contables, agilizando la detección de diferencias y el cuadre financiero.",
+                demoUrl: "https://sistemas-alex.github.io/Sistema-de-Conciliaci-n-Bancaria-Automatica/",
+                repoUrl: "https://github.com/sistemas-alex/Sistema-de-Conciliaci-n-Bancaria-Automatica"
+            },
+            {
+                title: "Soluciones Digitales a tu Medida",
+                tag: "Portafolio · Servicios",
+                description: "Sitio web de servicios digitales enfocado en desarrollo web ligero, análisis de datos y automatización de procesos.",
+                demoUrl: "https://sistemas-alex.github.io/servicios-digitales/",
+                repoUrl: "https://github.com/sistemas-alex/servicios-digitales"
+            }
+        ];
+
+        function renderProyectosDatos() {
+            const container = document.getElementById("proyectos-datos");
+            if (!container) return;
+
+            container.innerHTML = proyectosDatos.map(item => `
+                <article class="proj-card">
+                    <div>
+                        <div class="proj-card-top">
+                            <h4 class="proj-title">${item.title}</h4>
+                            <span class="year-badge">${item.tool}</span>
+                        </div>
+                        <p class="proj-desc">${item.description}</p>
+                    </div>
+                    <div class="proj-actions">
+                        <a class="btn-secondary-link" href="${item.repoUrl}" target="_blank" rel="noopener noreferrer">
+                            Ver repositorio en GitHub
+                        </a>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function renderProyectosWeb() {
+            const container = document.getElementById("proyectos-web");
+            if (!container) return;
+
+            container.innerHTML = proyectosWeb.map(item => `
+                <article class="proj-card">
+                    <div>
+                        <div class="proj-card-top">
+                            <h4 class="proj-title">${item.title}</h4>
+                            <span class="year-badge">${item.tag}</span>
+                        </div>
+                        <p class="proj-desc">${item.description}</p>
+                    </div>
+                    <div class="proj-actions">
+                        <a class="btn-primary-link" href="${item.demoUrl}" target="_blank" rel="noopener noreferrer">
+                            Abrir proyecto
+                        </a>
+                        <a class="btn-secondary-link" href="${item.repoUrl}" target="_blank" rel="noopener noreferrer">
+                            Código en GitHub
+                        </a>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderProyectosDatos();
+            renderProyectosWeb();
+        });
+    </script>
+</body>
+</html>
